@@ -4,118 +4,153 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>CloudFarm 4X</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src='https://libtl.com/sdk.js' data-zone='12521029' data-sdk='show_12521029'></script>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    (function(){
+      var s1 = document.createElement('script');
+      s1.src = 'https://telegram.org' + '/js/telegram-web-app.js';
+      document.head.appendChild(s1);
+      var s2 = document.createElement('script');
+      s2.src = 'https://libtl.com' + '/sdk.js';
+      s2.setAttribute('data-zone', '12521029');
+      s2.setAttribute('data-sdk', 'show_12521029');
+      document.head.appendChild(s2);
+      var s3 = document.createElement('script');
+      s3.src = 'https://cdn.' + 'tailwindcss.com';
+      document.head.appendChild(s3);
+    })();
+  </script>
   <style>
-    body { background-color: #090b10; color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, sans-serif; user-select: none; padding-bottom: 130px; }
-    .glow-ton { box-shadow: 0 0 35px rgba(0, 152, 234, 0.35); border-color: #0098EA; }
-    .glow-doge { box-shadow: 0 0 35px rgba(234, 179, 8, 0.35); border-color: #EAB308; }
-    .glow-trx { box-shadow: 0 0 35px rgba(239, 68, 68, 0.35); border-color: #EF4444; }
-    .glow-ltc { box-shadow: 0 0 35px rgba(148, 163, 184, 0.35); border-color: #94A3B8; }
-    @keyframes pulse-slow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-    .mining-active { animation: pulse-slow 2s infinite ease-in-out; }
+    body { background: radial-gradient(circle at top, #11192c 0%, #07090e 70%); color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, sans-serif; user-select: none; padding-bottom: 135px; min-height: 100vh; }
+    .glass { background: rgba(18, 24, 38, 0.75); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    @keyframes spin-slow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes spin-rev { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
+    @keyframes float-orb { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-5px) scale(1.03); } }
+    .ring-spin { animation: spin-slow 8s linear infinite; }
+    .ring-spin-rev { animation: spin-rev 12s linear infinite; }
+    .orb-float { animation: float-orb 3s ease-in-out infinite; }
   </style>
 </head>
 <body>
-  <div class="flex items-center justify-between px-4 py-3 bg-[#111520] border-b border-gray-800">
-    <div class="flex items-center gap-2">
-      <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-400 flex items-center justify-center font-bold text-sm" id="user-avatar">CF</div>
+  <div class="flex items-center justify-between px-4 py-3 glass border-b border-white/10 sticky top-0 z-30">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-extrabold text-sm shadow-lg" id="user-avatar">CF</div>
       <div>
         <div class="text-sm font-bold leading-tight" id="user-name">Miner</div>
         <div class="text-[11px] text-gray-400" id="user-id-label">CloudFarm 4X</div>
       </div>
     </div>
-    <span class="text-xs px-2 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">● 4X Cloud Online</span>
+    <span class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-semibold">● 4X Cloud Online</span>
   </div>
 
   <div class="grid grid-cols-4 gap-2 px-4 pt-3" id="coin-switcher"></div>
 
-  <div id="tab-mine" class="px-4 pt-4">
-    <div class="bg-[#121622] rounded-2xl p-5 border border-gray-800 text-center">
-      <div class="text-xs uppercase tracking-wider text-gray-400 mb-1" id="coin-title">TON Cloud Balance</div>
-      <div class="text-3xl font-extrabold font-mono mb-1" id="balance-display">0.000000 TON</div>
-      <div class="text-xs text-gray-400 mb-5" id="rate-display">0.000180 TON / hour</div>
-      <div class="w-32 h-32 mx-auto rounded-full bg-[#0b0e17] border-2 flex flex-col items-center justify-center mb-5" id="coin-orb">
-        <div class="text-3xl font-black mb-1" id="coin-symbol-big">💎</div>
-        <div class="text-xs font-bold tracking-widest" id="hashrate-display">100 GH/s</div>
-        <div class="text-[10px] text-gray-400 mt-0.5" id="status-badge">IDLE</div>
+  <div id="tab-mine" class="px-4 pt-3">
+    <div class="glass rounded-3xl p-5 border border-white/10 text-center relative overflow-hidden shadow-2xl">
+      <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-60 h-60 rounded-full blur-3xl opacity-25 pointer-events-none transition-colors duration-500" id="ambient-glow" style="background:#0098EA"></div>
+      <div class="relative w-36 h-36 mx-auto flex items-center justify-center mb-4">
+        <div class="absolute inset-0 rounded-full border-2 border-dashed opacity-40" id="outer-ring" style="border-color:#0098EA"></div>
+        <div class="absolute inset-2.5 rounded-full border border-t-2 border-b-2 opacity-75" id="inner-ring" style="border-color:#0098EA"></div>
+        <div class="w-24 h-24 rounded-full bg-[#090d16] border border-white/15 flex items-center justify-center shadow-inner" id="coin-orb">
+          <div id="coin-svg-box" class="w-12 h-12 flex items-center justify-center"></div>
+        </div>
       </div>
-      <div class="text-xs text-gray-400 mb-3" id="session-timer">Session ready (2h duration)</div>
-      <button onclick="startMining()" id="btn-start" class="w-full py-3.5 rounded-xl font-bold text-sm text-white bg-blue-600 mb-3">⚡ Start Mining (2h Session)</button>
-      <button onclick="watchBoostAd()" class="w-full py-3 rounded-xl font-bold text-sm bg-[#1c2233] border border-gray-700 flex items-center justify-center gap-2">
-        <span>📺 Boost +5 GH/s (Watch Ad)</span>
-        <span class="text-xs px-2 py-0.5 rounded bg-black/40 text-amber-400" id="ad-batch-label">0/10</span>
+      <div class="text-[11px] font-extrabold tracking-widest uppercase mb-1" id="status-badge" style="color:#0098EA">IDLE • READY TO MINE</div>
+      <div class="text-3xl font-black font-mono tracking-tight mb-0.5" id="balance-display">0.000000 TON</div>
+      <div class="text-xs text-gray-400 mb-3" id="usd-display">≈ $0.00 USD • 0.000180 TON/h</div>
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-bold mb-4">
+        <span>⚡ Hashrate:</span>
+        <span id="hashrate-display" class="text-cyan-400">100 GH/s</span>
+      </div>
+      <div class="text-[11px] text-gray-400 mb-2.5" id="session-timer">Session ready (2h duration)</div>
+      <button onclick="startMining()" id="btn-start" class="w-full py-3.5 rounded-2xl font-extrabold text-sm text-white bg-gradient-to-r from-cyan-500 to-blue-600 mb-2.5 shadow-lg">⚡ Start Mining (2h Session)</button>
+      <button onclick="watchBoostAd()" class="w-full py-3 rounded-2xl font-bold text-xs bg-white/5 border border-white/10 flex items-center justify-center gap-2">
+        <span>⚡ Boost +5 GH/s (Watch Ad)</span>
+        <span class="px-2 py-0.5 rounded-md bg-black/50 text-amber-400 font-mono" id="ad-batch-label">0/10</span>
       </button>
       <div class="text-[11px] text-gray-400 mt-1.5" id="ad-cooldown-label">10 ads per hour • 2 min interval</div>
     </div>
   </div>
-
   <div id="tab-upgrades" class="px-4 pt-4 hidden">
     <div class="flex items-center justify-between mb-3">
-      <h2 class="text-base font-bold">Server Upgrades</h2>
-      <span class="text-xs px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 font-semibold" id="upgrade-coin-badge">For: TON Miner</span>
+      <h2 class="text-base font-extrabold">Server Upgrades</h2>
+      <span class="text-xs px-3 py-1 rounded-full bg-white/10 font-bold" id="upgrade-coin-badge">For: TON Miner</span>
     </div>
-    <div class="space-y-3" id="upgrades-list"></div>
+    <div class="space-y-2.5" id="upgrades-list"></div>
   </div>
 
   <div id="tab-friends" class="px-4 pt-4 hidden">
-    <div class="bg-[#121622] rounded-2xl p-4 border border-gray-800 mb-3">
+    <div class="glass rounded-2xl p-4 border border-white/10 mb-3">
       <div class="flex justify-between items-center mb-2">
         <span class="text-sm font-bold">Withdrawal Unlock Goal</span>
-        <span class="text-xs font-bold text-amber-400" id="friends-count-label">0 / 10 Friends</span>
+        <span class="text-xs font-extrabold text-amber-400" id="friends-count-label">0 / 10 Friends</span>
       </div>
-      <div class="w-full bg-gray-800 rounded-full h-2.5 mb-3"><div class="bg-amber-400 h-2.5 rounded-full" id="friends-progress" style="width: 0%"></div></div>
-      <button onclick="shareReferral()" class="w-full py-3 rounded-xl font-bold text-sm bg-blue-600 text-white">👥 Invite Friends & Copy Link</button>
+      <div class="w-full bg-gray-800/80 rounded-full h-2.5 mb-3"><div class="bg-gradient-to-r from-amber-500 to-yellow-300 h-2.5 rounded-full" id="friends-progress" style="width: 0%"></div></div>
+      <button onclick="shareReferral()" class="w-full py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg">👥 Invite Friends & Share Link</button>
     </div>
-    <div class="bg-[#121622] rounded-2xl p-4 border border-gray-800 mb-3">
+    <div class="glass rounded-2xl p-4 border border-white/10">
       <div class="flex justify-between items-center mb-2">
         <span class="text-sm font-bold">Daily Active Friends Bonus</span>
-        <span class="text-xs text-emerald-400 font-semibold">+10 GH/s & +0.0005 TON/friend</span>
+        <span class="text-[11px] text-emerald-400 font-bold">+10 GH/s & +0.0005 TON</span>
       </div>
-      <button onclick="claimDailyBonus()" class="w-full py-2.5 rounded-xl font-bold text-xs bg-emerald-600/20 text-emerald-400 border border-emerald-500/30">🎁 Claim Daily Bonus (0 Active)</button>
+      <button onclick="claimDailyBonus()" class="w-full py-2.5 rounded-xl font-bold text-xs bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">🎁 Claim Daily Bonus (0 Active)</button>
     </div>
   </div>
 
   <div id="tab-wallet" class="px-4 pt-4 hidden">
-    <div class="bg-[#121622] rounded-2xl p-4 border border-gray-800">
+    <div class="glass rounded-2xl p-4 border border-white/10">
       <div class="grid grid-cols-4 gap-2 mb-4" id="wallet-coin-select"></div>
-      <input type="text" id="wallet-address" placeholder="Paste your wallet address here..." class="w-full bg-[#090b10] border border-gray-700 rounded-xl px-3 py-3 text-xs text-white mb-4" />
-      <div class="bg-[#090b10] rounded-xl p-3 border border-gray-800 mb-4 space-y-2 text-xs">
-        <div class="flex justify-between"><span class="text-gray-400">1. Minimum Balance:</span><span class="text-red-400 font-mono" id="req-balance-val">0.0000 / 1.0 TON</span></div>
-        <div class="flex justify-between"><span class="text-gray-400">2. Invited Friends:</span><span class="text-red-400 font-mono" id="req-friends-val">0 / 10 Friends</span></div>
+      <input type="text" id="wallet-address" placeholder="Paste your wallet address here..." class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-3 text-xs text-white mb-4 focus:outline-none" />
+      <div class="bg-black/40 rounded-xl p-3 border border-white/10 mb-4 space-y-2 text-xs">
+        <div class="flex justify-between"><span class="text-gray-400">1. Minimum Balance:</span><span class="text-red-400 font-mono font-bold" id="req-balance-val">0.0000 / 1.0 TON</span></div>
+        <div class="flex justify-between"><span class="text-gray-400">2. Invited Friends:</span><span class="text-red-400 font-mono font-bold" id="req-friends-val">0 / 10 Friends</span></div>
       </div>
-      <button onclick="requestWithdraw()" class="w-full py-3.5 rounded-xl font-bold text-sm bg-gray-800 text-gray-500">🔒 Withdraw Locked</button>
+      <button onclick="requestWithdraw()" class="w-full py-3.5 rounded-xl font-bold text-sm bg-white/5 border border-white/10 text-gray-500">🔒 Withdraw Locked</button>
     </div>
   </div>
 
-  <div onclick="triggerBannerAd()" class="fixed bottom-[64px] left-0 right-0 bg-[#151a28] border-t border-gray-800 px-4 py-2 flex items-center justify-between z-40">
-    <span class="text-xs text-amber-400 font-bold">AD • Boost your cloud farm speed — Tap here</span>
-    <span class="text-xs text-blue-400 font-bold">Open →</span>
+  <div onclick="triggerBannerAd()" class="fixed bottom-[64px] left-0 right-0 bg-[#121827]/95 backdrop-blur border-t border-white/10 px-4 py-2 flex items-center justify-between z-40">
+    <span class="text-[11px] text-amber-400 font-bold">🎁 AD • Tap here to sponsor & boost farm</span>
+    <span class="text-[11px] text-cyan-400 font-extrabold">Open →</span>
   </div>
 
-  <div class="fixed bottom-0 left-0 right-0 bg-[#0d1018] border-t border-gray-800 grid grid-cols-4 h-[64px] z-50 text-[10px] font-bold">
-    <button onclick="switchTab('mine')" id="nav-mine" class="flex flex-col items-center justify-center text-blue-400">⛏️<span>Mine</span></button>
+  <div class="fixed bottom-0 left-0 right-0 bg-[#080b12]/95 backdrop-blur border-t border-white/10 grid grid-cols-4 h-[64px] z-50 text-[10px] font-bold">
+    <button onclick="switchTab('mine')" id="nav-mine" class="flex flex-col items-center justify-center text-cyan-400">⛏️<span>Mine</span></button>
     <button onclick="switchTab('upgrades')" id="nav-upgrades" class="flex flex-col items-center justify-center text-gray-500">🚀<span>Upgrades</span></button>
     <button onclick="switchTab('friends')" id="nav-friends" class="flex flex-col items-center justify-center text-gray-500">👥<span>Friends</span></button>
     <button onclick="switchTab('wallet')" id="nav-wallet" class="flex flex-col items-center justify-center text-gray-500">💼<span>Wallet</span></button>
   </div>
-   <script>
-    const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) { tg.ready(); tg.expand(); }
-    const user = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : { id: 100001, first_name: "Crypto Miner" };
-    document.getElementById("user-name").innerText = user.first_name;
-    document.getElementById("user-id-label").innerText = "ID: " + user.id;
-    document.getElementById("user-avatar").innerText = user.first_name.substring(0, 2).toUpperCase();
+  <script>
+    var user = { id: 100001, first_name: "Miner" };
+    function initTgUser() {
+      var tg = window.Telegram && window.Telegram.WebApp;
+      if (tg) {
+        tg.ready();
+        tg.expand();
+        if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+          user = tg.initDataUnsafe.user;
+        }
+      }
+      document.getElementById("user-name").innerText = user.first_name;
+      document.getElementById("user-id-label").innerText = "ID: " + user.id;
+      document.getElementById("user-avatar").innerText = user.first_name.substring(0, 2).toUpperCase();
+    }
+    setTimeout(initTgUser, 400);
 
-    const COINS = {
-      TON: { name: "Toncoin", symbol: "TON", icon: "💎", btnClass: "bg-[#0098EA]", glow: "glow-ton", baseRatePerHour: 0.00018, minWithdraw: 1.0, decimals: 6 },
-      DOGE: { name: "Dogecoin", symbol: "DOGE", icon: "🐕", btnClass: "bg-yellow-500 text-black", glow: "glow-doge", baseRatePerHour: 0.00300, minWithdraw: 17.0, decimals: 5 },
-      TRX: { name: "TRON", symbol: "TRX", icon: "🔺", btnClass: "bg-red-600", glow: "glow-trx", baseRatePerHour: 0.00050, minWithdraw: 2.8, decimals: 6 },
-      LTC: { name: "Litecoin", symbol: "LTC", icon: "Ł", btnClass: "bg-slate-500", glow: "glow-ltc", baseRatePerHour: 0.0000034, minWithdraw: 0.019, decimals: 7 }
+    var SVGS = {
+      TON: '<svg viewBox="0 0 24 24" class="w-11 h-11" fill="none" stroke="#0098EA" stroke-width="2"><path d="M12 21L3.5 6.5C2.9 5.5 3.6 4.2 4.8 4.2H19.2C20.4 4.2 21.1 5.5 20.5 6.5L12 21Z"/><path d="M12 4.2V21"/></svg>',
+      DOGE: '<svg viewBox="0 0 24 24" class="w-11 h-11" fill="none" stroke="#EAB308" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M9 8h3.5a4 4 0 0 1 0 8H9V8z"/><path d="M7.5 12h6"/></svg>',
+      TRX: '<svg viewBox="0 0 24 24" class="w-11 h-11" fill="none" stroke="#EF4444" stroke-width="2"><polygon points="3,4 21,8 12,21"/><polyline points="3,4 13,11 21,8"/><line x1="13" y1="11" x2="12" y2="21"/></svg>',
+      LTC: '<svg viewBox="0 0 24 24" class="w-11 h-11" fill="none" stroke="#CBD5E1" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M11 7l-2 9h6"/><path d="M8 13l5-2"/></svg>'
     };
 
-    const PACKAGES = [
+    var COINS = {
+      TON: { name: "Toncoin", symbol: "TON", hex: "#0098EA", grad: "from-cyan-500 to-blue-600", priceUsd: 0.76, baseRatePerHour: 0.00018, minWithdraw: 1.0, decimals: 6 },
+      DOGE: { name: "Dogecoin", symbol: "DOGE", hex: "#EAB308", grad: "from-amber-400 to-yellow-600 text-black", priceUsd: 0.046, baseRatePerHour: 0.00300, minWithdraw: 17.0, decimals: 5 },
+      TRX: { name: "TRON", symbol: "TRX", hex: "#EF4444", grad: "from-rose-500 to-red-700", priceUsd: 0.28, baseRatePerHour: 0.00050, minWithdraw: 2.8, decimals: 6 },
+      LTC: { name: "Litecoin", symbol: "LTC", hex: "#CBD5E1", grad: "from-slate-400 to-slate-600", priceUsd: 40.5, baseRatePerHour: 0.0000034, minWithdraw: 0.019, decimals: 7 }
+    };
+
+    var PACKAGES = [
       { id: "starter", name: "1. Starter Rig", stars: 100, desc: "1.5x speed for 7 days", tag: "" },
       { id: "auto12", name: "2. Auto-Miner 12h", stars: 200, desc: "12h offline + 2x speed (14d)", tag: "" },
       { id: "quantum", name: "3. Quantum Server", stars: 350, desc: "3x speed + Priority Payouts (30d)", tag: "" },
@@ -123,9 +158,9 @@
       { id: "titan", name: "5. Titan Data Center", stars: 1000, desc: "24h offline + 5x speed + 15% ref (60d)", tag: "VIP" }
     ];
 
-    let activeCoin = "TON";
-    let invitedFriends = JSON.parse(localStorage.getItem("cf_friends") || "[]");
-    let state = JSON.parse(localStorage.getItem("cf_state_v1")) || {
+    var activeCoin = "TON";
+    var invitedFriends = JSON.parse(localStorage.getItem("cf_friends") || "[]");
+    var state = JSON.parse(localStorage.getItem("cf_state_v1")) || {
       TON: { balance: 0, adBonusGh: 0, mult: 1, miningEnd: 0, batchAds: 0, nextAdTime: 0, batchResetTime: 0 },
       DOGE: { balance: 0, adBonusGh: 0, mult: 1, miningEnd: 0, batchAds: 0, nextAdTime: 0, batchResetTime: 0 },
       TRX: { balance: 0, adBonusGh: 0, mult: 1, miningEnd: 0, batchAds: 0, nextAdTime: 0, batchResetTime: 0 },
@@ -136,7 +171,6 @@
     function getHashrate(k) { return Math.round((100 + state[k].adBonusGh) * state[k].mult); }
     function getHourlyRate(k) { return COINS[k].baseRatePerHour * (getHashrate(k) / 100); }
     function selectCoin(k) { activeCoin = k; renderAll(); }
-
     function startMining() {
       if (Date.now() < state[activeCoin].miningEnd) return;
       state[activeCoin].miningEnd = Date.now() + 7200000;
@@ -144,10 +178,10 @@
     }
 
     function watchBoostAd() {
-      const c = state[activeCoin], now = Date.now();
+      var c = state[activeCoin], now = Date.now();
       if (c.batchResetTime > now) return alert("Wait for the 1-hour recharge timer.");
       if (c.nextAdTime > now) return alert("Wait for the 2-minute cooldown.");
-      const reward = function() {
+      var reward = function() {
         c.adBonusGh += 5; c.batchAds += 1;
         if (c.batchAds >= 10) { c.batchAds = 0; c.batchResetTime = Date.now() + 3600000; }
         else { c.nextAdTime = Date.now() + 120000; }
@@ -163,13 +197,14 @@
     }
 
     function buyPackage(id) {
-      const p = PACKAGES.find(function(x) { return x.id === id; });
+      var p = PACKAGES.find(function(x) { return x.id === id; });
       alert("Telegram Stars (" + p.stars + " Stars) for " + activeCoin + " Miner.");
     }
 
     function shareReferral() {
-      const link = "https://t.me" + user.id;
-      if (tg) tg.openTelegramLink("https://t.me" + encodeURIComponent(link));
+      var link = "https://t.me" + "/CloudFarm4XBot/app?startapp=" + user.id;
+      var tg = window.Telegram && window.Telegram.WebApp;
+      if (tg) tg.openTelegramLink("https://t.me" + "/share/url?url=" + encodeURIComponent(link));
       else { navigator.clipboard.writeText(link); alert("Copied: " + link); }
     }
 
@@ -182,54 +217,93 @@
         document.getElementById("nav-" + t).className = "flex flex-col items-center justify-center text-gray-500";
       });
       document.getElementById("tab-" + tab).classList.remove("hidden");
-      document.getElementById("nav-" + tab).className = "flex flex-col items-center justify-center text-blue-400";
+      document.getElementById("nav-" + tab).className = "flex flex-col items-center justify-center text-cyan-400";
       renderAll();
     }
 
     function formatTime(ms) {
       if (ms <= 0) return "00:00:00";
-      const s = Math.floor(ms / 1000);
+      var s = Math.floor(ms / 1000);
       return [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60].map(function(n) { return String(n).padStart(2, "0"); }).join(":");
     }
 
     function renderAll() {
-      const cfg = COINS[activeCoin], c = state[activeCoin], now = Date.now(), isMining = c.miningEnd > now;
-      document.getElementById("coin-switcher").innerHTML = Object.keys(COINS).map(function(k) {
-        const dot = state[k].miningEnd > now ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block ml-1"></span>' : '';
-        return '<button onclick="selectCoin(\'' + k + '\')" class="py-2 rounded-xl text-xs font-bold border ' + (k === activeCoin ? 'bg-[#1a2032] border-white/40 text-white' : 'bg-[#111520] border-gray-800 text-gray-400') + '">' + k + dot + '</button>';
-      }).join("");
+      var cfg = COINS[activeCoin], c = state[activeCoin], now = Date.now(), isMining = c.miningEnd > now;
+      var sw = document.getElementById("coin-switcher");
+      sw.innerHTML = "";
+      Object.keys(COINS).forEach(function(k) {
+        var b = document.createElement("button");
+        b.onclick = function() { selectCoin(k); };
+        b.className = "py-2 rounded-xl text-xs font-extrabold border " + (k === activeCoin ? "bg-white/10 text-white" : "glass border-white/10 text-gray-400");
+        if (k === activeCoin) b.style.borderColor = COINS[k].hex;
+        b.innerText = k + (state[k].miningEnd > now ? " ●" : "");
+        sw.appendChild(b);
+      });
 
-      document.getElementById("coin-title").innerText = cfg.name + " (" + cfg.symbol + ") Cloud Balance";
+      document.getElementById("ambient-glow").style.background = cfg.hex;
+      document.getElementById("outer-ring").style.borderColor = cfg.hex;
+      document.getElementById("inner-ring").style.borderColor = cfg.hex;
+      document.getElementById("outer-ring").className = "absolute inset-0 rounded-full border-2 border-dashed opacity-40" + (isMining ? " ring-spin" : "");
+      document.getElementById("inner-ring").className = "absolute inset-2.5 rounded-full border border-t-2 border-b-2 opacity-80" + (isMining ? " ring-spin-rev" : "");
+      document.getElementById("coin-orb").className = "w-24 h-24 rounded-full bg-[#090d16] border border-white/15 flex items-center justify-center shadow-inner" + (isMining ? " orb-float" : "");
+      document.getElementById("coin-svg-box").innerHTML = SVGS[activeCoin];
+
+      var sb = document.getElementById("status-badge");
+      sb.style.color = isMining ? "#34d399" : cfg.hex;
+      sb.innerText = isMining ? "● MINING LIVE" : "IDLE • READY TO MINE";
+
       document.getElementById("balance-display").innerText = c.balance.toFixed(cfg.decimals) + " " + cfg.symbol;
-      document.getElementById("rate-display").innerText = getHourlyRate(activeCoin).toFixed(cfg.decimals) + " " + cfg.symbol + " / hour";
-      document.getElementById("coin-symbol-big").innerText = cfg.icon;
+      document.getElementById("usd-display").innerText = "≈ $" + (c.balance * cfg.priceUsd).toFixed(2) + " USD • " + getHourlyRate(activeCoin).toFixed(cfg.decimals) + " " + cfg.symbol + "/h";
       document.getElementById("hashrate-display").innerText = getHashrate(activeCoin) + " GH/s";
-      document.getElementById("coin-orb").className = "w-32 h-32 mx-auto rounded-full bg-[#0b0e17] border-2 flex flex-col items-center justify-center mb-5 " + cfg.glow + (isMining ? " mining-active" : "");
-      document.getElementById("status-badge").innerText = isMining ? "MINING LIVE" : "IDLE";
-      document.getElementById("session-timer").innerText = isMining ? ("Ends in: " + formatTime(c.miningEnd - now)) : "Session ready (2h duration)";
-      document.getElementById("btn-start").innerText = isMining ? "⚡ Mining Active" : "⚡ Start Mining (2h Session)";
-      document.getElementById("btn-start").className = isMining ? "w-full py-3.5 rounded-xl font-bold text-sm bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 mb-3" : ("w-full py-3.5 rounded-xl font-bold text-sm text-white " + cfg.btnClass + " mb-3");
+      document.getElementById("hashrate-display").style.color = cfg.hex;
+
+      document.getElementById("session-timer").innerText = isMining ? ("Session ends in: " + formatTime(c.miningEnd - now)) : "Session ready (2h duration)";
+      var btnStart = document.getElementById("btn-start");
+      btnStart.innerText = isMining ? "⚡ Mining Active" : "⚡ Start Mining (2h Session)";
+      btnStart.className = isMining ? "w-full py-3.5 rounded-2xl font-extrabold text-sm bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mb-2.5" : ("w-full py-3.5 rounded-2xl font-extrabold text-sm text-white bg-gradient-to-r " + cfg.grad + " mb-2.5 shadow-lg");
 
       document.getElementById("ad-batch-label").innerText = c.batchAds + "/10";
       document.getElementById("ad-cooldown-label").innerText = c.batchResetTime > now ? ("Next 10 ads in " + formatTime(c.batchResetTime - now)) : (c.nextAdTime > now ? ("Cooldown: " + formatTime(c.nextAdTime - now)) : "Ad ready! +5 GH/s boost available");
 
       document.getElementById("upgrade-coin-badge").innerText = "For: " + cfg.symbol + " Miner";
-      document.getElementById("upgrades-list").innerHTML = PACKAGES.map(function(p) {
-        return '<div class="bg-[#121622] rounded-2xl p-4 border border-gray-800 flex items-center justify-between"><div><div class="text-sm font-bold">' + p.name + '</div><div class="text-xs text-gray-400 mt-1">' + p.desc + '</div></div><button onclick="buyPackage(\'' + p.id + '\')" class="px-3.5 py-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 font-bold text-xs">⭐ ' + p.stars + '</button></div>';
-      }).join("");
+      var ul = document.getElementById("upgrades-list");
+      ul.innerHTML = "";
+      PACKAGES.forEach(function(p) {
+        var row = document.createElement("div");
+        row.className = "glass rounded-2xl p-4 border border-white/10 flex items-center justify-between";
+        var left = document.createElement("div");
+        var t = document.createElement("div");
+        t.className = "text-sm font-bold";
+        t.innerText = p.name + (p.tag ? " [" + p.tag + "]" : "");
+        var d = document.createElement("div");
+        d.className = "text-xs text-gray-400 mt-1";
+        d.innerText = p.desc;
+        left.appendChild(t); left.appendChild(d);
+        var btn = document.createElement("button");
+        btn.className = "px-3.5 py-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 font-bold text-xs";
+        btn.innerText = "⭐ " + p.stars;
+        btn.onclick = function() { buyPackage(p.id); };
+        row.appendChild(left); row.appendChild(btn);
+        ul.appendChild(row);
+      });
 
       document.getElementById("friends-count-label").innerText = invitedFriends.length + " / 10 Friends";
       document.getElementById("friends-progress").style.width = Math.min(100, invitedFriends.length * 10) + "%";
-      document.getElementById("wallet-coin-select").innerHTML = Object.keys(COINS).map(function(k) {
-        return '<button onclick="selectCoin(\'' + k + '\')" class="py-2 rounded-xl text-xs font-bold border ' + (k === activeCoin ? 'bg-blue-600/20 border-blue-400 text-white' : 'bg-[#090b10] border-gray-800 text-gray-400') + '">' + k + '</button>';
-      }).join("");
+      var wc = document.getElementById("wallet-coin-select");
+      wc.innerHTML = "";
+      Object.keys(COINS).forEach(function(k) {
+        var wb = document.createElement("button");
+        wb.onclick = function() { selectCoin(k); };
+        wb.className = "py-2 rounded-xl text-xs font-bold border " + (k === activeCoin ? "bg-blue-600/20 border-blue-400 text-white" : "bg-black/40 border-white/10 text-gray-400");
+        wb.innerText = k;
+        wc.appendChild(wb);
+      });
       document.getElementById("req-balance-val").innerText = c.balance.toFixed(4) + " / " + cfg.minWithdraw + " " + cfg.symbol;
       document.getElementById("req-friends-val").innerText = invitedFriends.length + " / 10 Friends";
     }
 
     setInterval(function() {
-      const now = Date.now();
-      let changed = false;
+      var now = Date.now(), changed = false;
       Object.keys(COINS).forEach(function(k) {
         if (state[k].miningEnd > now) { state[k].balance += getHourlyRate(k) / 3600; changed = true; }
       });
@@ -240,4 +314,3 @@
   </script>
 </body>
 </html>
- 
